@@ -8,9 +8,12 @@ C-04, C-05, C-06, C-09, C-10 on KineticGuard v0.1.1.
 from __future__ import annotations
 
 import json
+import math
 import unittest
 
 import numpy as np
+from scipy.optimize import brentq, minimize_scalar
+from scipy.stats import f as f_dist
 
 import kineticguard as kg
 from kineticguard.semantics import DDRTCReport, StatusLabel
@@ -75,6 +78,36 @@ class TestP10ProfileCoverageAndEdgeCases(unittest.TestCase):
         self.assertEqual(zero_wh, 0)
         self.assertGreaterEqual(cov_kh / 40, 0.65)
         self.assertGreaterEqual(cov_Kh / 40, 0.75)
+
+    def test_profile_kinact_endpoints_match_exact_unconstrained_f_profile(self):
+        """Cross-platform CI regression: uniform coarse K_I grid + non-degenerate bracket matches exact F-profile (<1e-8)."""
+        c = np.repeat(np.array([2.0, 6.0, 15.0, 40.0, 100.0, 250.0]) * 1e-6, 3)
+        k_true, K_true = 1.0e-3, 2.0e-5
+        y_clean = kg.hyperbolic_rate(c, k_true, K_true)
+        rng = np.random.default_rng(10210)
+        f_crit = float(f_dist.ppf(0.90, 1, c.size - 2))
+        max_rel_err = 0.0
+        for _ in range(15):
+            y = y_clean + rng.normal(0.0, 0.01 * k_true, size=c.size)
+            fit = kg.fit_nested_models(c, y)
+            ident = kg.compute_identifiability(c, y, fit, ci_level=0.90, n_bootstrap=0)
+            kci = ident.profile_kinact_ci90
+            self.assertIsNotNone(kci)
+            rss_thr = min(fit.rss_hyp, fit.rss_const, fit.rss_lin) * (1.0 + f_crit / float(c.size - 2))
+
+            def _exact_rss(kv: float) -> float:
+                res = minimize_scalar(
+                    lambda lK: float(np.sum((kv * c / (math.exp(lK) + c) - y) ** 2)),
+                    bounds=(math.log(1e-10), math.log(1e-1)),
+                    method="bounded",
+                    options={"xatol": 1e-13},
+                )
+                return float(res.fun)
+
+            lo_ex = math.exp(brentq(lambda lk: _exact_rss(math.exp(lk)) - rss_thr, math.log(fit.kinact * 0.5), math.log(fit.kinact), xtol=1e-12))
+            hi_ex = math.exp(brentq(lambda lk: _exact_rss(math.exp(lk)) - rss_thr, math.log(fit.kinact), math.log(fit.kinact * 2.0), xtol=1e-12))
+            max_rel_err = max(max_rel_err, abs(kci[0] - lo_ex) / lo_ex, abs(kci[1] - hi_ex) / hi_ex)
+        self.assertLess(max_rel_err, 1e-8, f"Profile k_inact endpoint drift={max_rel_err:.3e}")
 
     def test_mgmt_single_biorep_strictly_bound_only(self):
         """A-01 / B-02 regression: single-BioRep n=4 technical injections collapse to df_indep=0 -> BOUND_ONLY."""

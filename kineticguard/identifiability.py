@@ -73,14 +73,23 @@ def _profile_kinact_point_exact(
     """
     Exact continuous 1D profile RSS at fixed k_inact = kval:
         min_{K_I in [K_lo, K_hi]} sum_i (kval * c_i / (K_I + c_i) - y_i)^2
-    Uses a vectorized coarse scan (including K_hat) to locate the global basin,
-    then refines continuously via bounded Brent minimization (`minimize_scalar`).
+    Uses a uniform log-spaced coarse scan to locate the global basin, then
+    refines continuously via bounded Brent minimization (`minimize_scalar`)
+    over a guaranteed non-degenerate bracket around the coarse minimizer
+    (preventing near-duplicate grid-point bracket collapse).
     """
     pred_coarse = kval * basis_coarse
     rss_coarse = np.sum((pred_coarse - y[None, :]) ** 2, axis=1)
     idx0 = int(np.argmin(rss_coarse))
-    lo_b = float(logK_coarse[max(0, idx0 - 1)])
-    hi_b = float(logK_coarse[min(logK_coarse.size - 1, idx0 + 1)])
+    logK_min = float(logK_coarse[0])
+    logK_max = float(logK_coarse[-1])
+    center_logK = float(logK_coarse[idx0])
+    half_span = max(
+        float(logK_coarse[min(logK_coarse.size - 1, idx0 + 1)] - logK_coarse[max(0, idx0 - 1)]),
+        0.5,
+    )
+    lo_b = max(logK_min, center_logK - half_span)
+    hi_b = min(logK_max, center_logK + half_span)
 
     def _obj(logK: float) -> float:
         K = math.exp(logK)
@@ -88,7 +97,7 @@ def _profile_kinact_point_exact(
         return float(np.dot(diff, diff))
 
     if hi_b > lo_b:
-        res = minimize_scalar(_obj, bounds=(lo_b, hi_b), method="bounded", options={"xatol": 1e-10})
+        res = minimize_scalar(_obj, bounds=(lo_b, hi_b), method="bounded", options={"xatol": 1e-11})
         return float(min(rss_coarse[idx0], res.fun))
     return float(rss_coarse[idx0])
 
@@ -349,12 +358,11 @@ def compute_identifiability(
             k_hi = max(k_ref_ind, float(np.max(np.abs(y_ind)))) * 1e3
             gk_broad = np.geomspace(k_lo, k_hi, 49)
             gk_local = np.geomspace(max(k_lo, k_ref_ind * 0.2), min(k_hi, k_ref_ind * 5.0), 49)
-            k_grid = np.unique(np.concatenate([gk_broad, gk_local, np.array([k_ref_ind])]))
+            gk_fine = np.geomspace(max(k_lo, k_ref_ind * 0.85), min(k_hi, k_ref_ind * 1.15), 25)
+            k_grid = np.unique(np.concatenate([gk_broad, gk_local, gk_fine, np.array([k_ref_ind])]))
 
-            # Coarse K_I basis (explicitly anchored at k_center) for exact continuous inner refinement
-            KI_coarse_b = np.geomspace(KI_lo_bound, KI_hi_bound, 81)
-            KI_coarse_l = np.geomspace(max(KI_lo_bound, k_center * 0.1), min(KI_hi_bound, k_center * 10.0), 41)
-            KI_coarse = np.unique(np.concatenate([KI_coarse_b, KI_coarse_l, np.array([k_center])]))
+            # Uniform log-spaced K_I coarse basis + k_center anchor (avoids colliding grid-point brackets)
+            KI_coarse = np.unique(np.concatenate([np.geomspace(KI_lo_bound, KI_hi_bound, 121), np.array([k_center])]))
             logK_coarse = np.log(KI_coarse)
             basis_coarse = c_ind[None, :] / (KI_coarse[:, None] + c_ind[None, :])
 
