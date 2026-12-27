@@ -49,12 +49,13 @@ python examples/02_legacy_si_solver_vs_kineticguard.py
 python examples/03_ddrtc_and_replicate_hierarchy.py
 ```
 
-All automated unit/regression tests and all 3 examples run offline on CPU in under ~60 seconds total (core 27 tests ~14 s; full v0.1.1 regression suite ~35–50 s).
+All `46` automated unit/regression tests and all `3` worked examples run offline on CPU in roughly `45–95` seconds depending on OS and Python version (core 27 tests ~14 s; full `v0.1.1` 46-test suite ~45–95 s).
 
 ---
 
 ## 4. Platform Compatibility Notes
 
-- Verified locally on Python `3.11.15` (Windows 11 x86_64, CPU-only) with `numpy 2.4.6` and `scipy 1.17.1`.
-- Designed for Python `>=3.10` on Windows, Linux, and macOS (pure Python + standard NumPy/SciPy APIs, zero OS-specific extensions). A GitHub Actions CI matrix (`.github/workflows/ci.yml`) is configured for Ubuntu, macOS, and Windows across Python `3.10`, `3.11`, and `3.12` (pending execution on external CI runners).
+- **Cross-Platform GitHub Actions CI (`9/9` Passed):** Verified on `ubuntu-latest`, `macos-latest`, and `windows-latest` across Python `3.10`, `3.11`, and `3.12` (`.github/workflows/ci.yml`; run `https://github.com/untidykid/kineticguard/actions/runs/52153626625` on commit `ff8f5a1d265e4e7d38bbaca660cbc6bb3a80b45d`, installing strictly `numpy` and `scipy`; `46/46` tests, `3/3` examples, and synthetic benchmark CLI smoke test passing on every job).
+- **Local Clean-Environment Distribution Checks:** Verified from rebuilt PEP-517 wheel and sdist artifacts on Windows 11 x86_64 (`CPython 3.11.15` with `numpy 2.4.6` / `scipy 1.17.1`, and `CPython 3.13.5` with `numpy 2.5.5` / `scipy 1.18.1`).
+- Designed for Python `>=3.10` on Linux, macOS, and Windows (pure Python + standard NumPy/SciPy APIs, zero OS-specific C extensions).
 - All stochastic routines (`compute_identifiability`, `invert_single_point`, `fit_ddrtc_diagonal`) accept explicit integer `seed` arguments for deterministic cross-platform reproducibility.
