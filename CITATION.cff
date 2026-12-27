@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use KineticGuard in scientific work, please cite this release metadata and the relevant upstream kinetic methodology references."
+type: software
+title: "KineticGuard: A Reproducible Toolkit for Sparse Covalent Kinetic Inference"
+version: "0.1.1"
+date-released: "2026-12-27"
+license: "MIT"
+authors:
+  - name: "KineticGuard / R15-Q5 Research Project"
+abstract: >-
+  KineticGuard is a CPU-only Python toolkit for evaluating numerical stability,
+  structural versus practical identifiability, finite-sample model selection,
+  replicate hierarchy, and prior-aware sparse inversion in irreversible covalent
+  inhibitor kinetics.
+keywords:
+  - covalent inhibitors
+  - chemoproteomics
+  - kinetic identifiability
+  - profile likelihood
+  - nonlinear least squares
+  - uncertainty quantification
+references:
+  - type: article
+    title: "COOKIE-Pro: covalent inhibitor binding kinetics profiling on the proteome scale"
+    authors:
+      - family-names: "Lin"
+        given-names: "Hanfeng"
+    journal: "Nature Communications"
+    year: 2025
+    doi: "10.1038/s41467-025-63491-2"
+  - type: article
+    title: "A practical method for determining the rate of covalent modification of fragments and leads"
+    authors:
+      - family-names: "Jeon"
+        given-names: "J."
+      - family-names: "Kholodar"
+        given-names: "S. A."
+      - family-names: "Tran"
+        given-names: "B. H."
+      - family-names: "Mallinger"
+        given-names: "K. E."
+      - family-names: "Erlanson"
+        given-names: "D. A."
+      - family-names: "Everley"
+        given-names: "R. A."
+    journal: "Nature Communications"
+    year: 2025
+    doi: "10.1038/s41467-025-66924-0"
+  - type: article
+    title: "A Perspective on the Kinetics of Covalent and Irreversible Inhibition"
+    authors:
+      - family-names: "Strelow"
+        given-names: "John M."
+    journal: "SLAS Discovery"
+    year: 2017
+    doi: "10.1177/1087057116671509"
+  - type: article
+    title: "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood"
+    authors:
+      - family-names: "Raue"
+        given-names: "Andreas"
+    journal: "Bioinformatics"
+    year: 2009
+    doi: "10.1093/bioinformatics/btp358"

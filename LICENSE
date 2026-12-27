@@ -1,0 +1,55 @@
+MIT License
+
+Copyright (c) 2026 KineticGuard / R15-Q5 Research Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+THIRD-PARTY DATA, COPYRIGHT, AND NON-REDISTRIBUTION NOTICE
+===============================================================================
+
+The MIT License above applies EXCLUSIVELY to the original KineticGuard software
+source code (`kineticguard/`, `tests/`, `examples/`, `benchmarks/`, `docs/`),
+package metadata, and original documentation contained in this repository.
+
+NO third-party experimental datasets, external publications, or third-party
+notebooks are redistributed inside this package. External benchmark datasets
+documented in `data/manifest.csv` must be obtained directly from their official
+upstream sources and remain governed by their respective licenses:
+
+1. COOKIE-Pro (Lin et al., Nature Communications 2025, DOI:
+   10.1038/s41467-025-63491-2; GitHub Hanfeng-Lin/COOKIE_scripts commit
+   4b8bfe35888030ef68ebc71129500d92906222e8; Zenodo 10.5281/zenodo.16778314):
+   - Repository code license: MIT License.
+   - Article and open-access supplementary datasets: Creative Commons
+     Attribution 4.0 International (CC BY 4.0).
+   - Not redistributed in this package.
+
+2. dDRTC Study (Jeon et al., Nature Communications 2025, DOI:
+   10.1038/s41467-025-66924-0; PMC12714714; PMID: 41413335):
+   - Verified publisher license: Creative Commons Attribution-NonCommercial-
+     NoDerivatives 4.0 International (CC BY-NC-ND 4.0,
+     https://creativecommons.org/licenses/by-nc-nd/4.0).
+   - Because CC BY-NC-ND 4.0 restricts commercial use and redistribution of
+     modified derivatives, NO files from PMC12714714 are included in this
+     repository.
+
+3. ChEMBL 36 (EMBL-EBI, July 2025):
+   - License: Creative Commons Attribution-ShareAlike 3.0 Unported
+     (CC BY-SA 3.0). Not redistributed in this package.

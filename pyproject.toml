@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kineticguard"
+version = "0.1.1"
+description = "Reproducible CPU-only toolkit for sparse covalent kinetic inference, numerical stability auditing, and practical identifiability diagnostics."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "KineticGuard / R15-Q5 Research Project"}
+]
+keywords = [
+    "covalent inhibitors",
+    "enzyme kinetics",
+    "chemoproteomics",
+    "identifiability",
+    "profile likelihood",
+    "uncertainty quantification",
+    "kinact",
+    "KI",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+empirical = [
+    "pandas>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kineticguard*"]
+exclude = ["tests*", "examples*", "benchmarks*", "docs*"]
